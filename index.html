@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack+ - Smart Attendance & Productivity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="combined-styles.css">
+</head>
+<body>
+    <!-- Background Video -->
+    <div class="video-background">
+        <video id="bg-video" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-background-with-floating-particles-35031-large.mp4" type="video/mp4">
+            <!-- Fallback for browsers that don't support MP4 -->
+            <source src="https://cdn.pixabay.com/vimeo/316917486/particles-20826.mp4?width=1280&hash=3b31b39b3fba2e9f5b5f4b7d4e2b7b50e0f0e0e0" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">EduTrack<span>+</span></div>
+                <div class="nav-links" id="nav-links">
+                    
+                </div>
+                <div class="auth-buttons">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a href="#" class="btn btn-outline" onclick="showPage('home')">Home</a>
+                    <a href="#features" class="btn btn-outline">Features</a>
+                    <a href="#contact" class="btn btn-outline">Contact</a>
+                    <a href="#" class="btn btn-outline" id="login-btn">Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Smart Attendance & Productive Learning</h1>
+                    <p>Smart Attendance & Productive Learning is a web platform that automates attendance using QR codes and guides students during free periods with personalized tasks. It saves teachers’ time, boosts student productivity, and aligns learning with long-term goals.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-outline">Watch Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="features" class="features">
+                <div class="section-title">
+                    <h2>Powerful Features</h2>
+                    <p>Everything you need to streamline attendance and boost student productivity</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📷</div>
+                        <h3>QR Smart Attendance</h3>
+                        <p>Quick and secure attendance marking with unique session QR codes that prevent proxy attendance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Daily Routine Generator</h3>
+                        <p>Automated timetable management with smart scheduling and conflict resolution.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧮</div>
+                        <h3>CGPA Calculator</h3>
+                        <p>Easy-to-use grade point calculator with semester tracking and academic performance insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <h3>Free-Period Suggestions</h3>
+                        <p>Intelligent activity recommendations during free periods to maximize learning opportunities.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Growth Insights</h3>
+                        <p>Comprehensive analytics on attendance patterns and productivity trends for continuous improvement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Dashboard -->
+    <section id="student-dashboard" class="page">
+        <div class="dashboard no-sidebar">
+            <main class="main-content full-width">
+                <div class="dashboard-header">
+                    <div class="welcome">
+                        <h1>Welcome, Student!</h1>
+                        <p>Today: Monday, October 16, 2023 - <span id="current-time">10:45 AM</span></p>
+                    </div>
+                    <div class="user-menu">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </div>
+                        <div class="user-profile">
+                            <div class="avatar">P</div>
+                            <div>
+                                <div>Priya Sharma</div>
+                                <div style="font-size: 0.8rem; color: #64748b;">B.Tech CSE - 3rd Year</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="logout()" style="margin-left: 15px;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- QR Scanner Card -->
+                    <div class="card qr-scanner">
+                        <div class="card-header">
+                            <h2 class="card-title">QR Attendance</h2>
+                        </div>
+                        <div class="scanner-placeholder">
+                            <i class="fas fa-camera" style="font-size: 2rem;"></i>
+                        </div>
+                        <p>Scan your teacher's QR code to mark attendance</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Scan QR Code</button>
+                    </div>
+
+                    <!-- Attendance Status Card -->
+                    <div class="card attendance-status">
+                        <div class="card-header">
+                            <h2 class="card-title">Attendance Status</h2>
+                        </div>
+                        <div class="attendance-summary">
+                            <div class="attendance-figure">
+                                <div class="value">92%</div>
+                                <div class="label">Overall</div>
+                            </div>
+                            <div class="attendance-figure">
+                                <div class="value">15</div>
+                                <div class="label">Leave Days Left</div>
+                            </div>
+                            <div class="attendance-figure">
+                                <div class="value">18</div>
+                                <div class="label">Days Taken</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 10px; font-weight: 500;">Today's Attendance:</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                            <div class="progress-label">
+                                <span>3/4 classes attended</span>
+                                <span>75%</span>
+                            </div>
+                        </div>
+                        <div class="attendance-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Total Working Days:</span>
+                                <span class="detail-value">180</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Days Present:</span>
+                                <span class="detail-value">165</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Minimum Required:</span>
+                                <span class="detail-value">75%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Planner Card -->
+                    <div class="card daily-planner">
+                        <div class="card-header">
+                            <h2 class="card-title">📅 Today's Schedule</h2>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="schedule-time-indicator" id="current-time-display">
+                                    <i class="fas fa-clock"></i> Real-time updates
+                                </div>
+                                <button class="btn btn-outline btn-sm" onclick="refreshSchedule()" title="Refresh schedule">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <ul class="timetable" id="schedule-timetable">
+                            <li class="schedule-item" data-start="09:00" data-end="10:00">
+                                <span class="time">9:00 - 10:00</span>
+                                <span class="subject">Data Structures (Theory)</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="10:00" data-end="11:00">
+                                <span class="time">10:00 - 11:00</span>
+                                <span class="subject">Algorithms Lab</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="11:00" data-end="11:30">
+                                <span class="time">11:00 - 11:30</span>
+                                <span class="subject free-period">Free Period</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="11:30" data-end="12:30">
+                                <span class="time">11:30 - 12:30</span>
+                                <span class="subject">Computer Networks</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="12:30" data-end="13:30">
+                                <span class="time">12:30 - 1:30</span>
+                                <span class="subject">Lunch Break</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="13:30" data-end="14:30">
+                                <span class="time">1:30 - 2:30</span>
+                                <span class="subject">Web Technologies</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="14:30" data-end="15:00">
+                                <span class="time">2:30 - 3:00</span>
+                                <span class="subject free-period">Free Period</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                            <li class="schedule-item" data-start="15:00" data-end="16:00">
+                                <span class="time">3:00 - 4:00</span>
+                                <span class="subject">Software Engineering</span>
+                                <span class="status-indicator"></span>
+                            </li>
+                        </ul>
+                        <div class="schedule-footer">
+                            <small style="color: var(--text); opacity: 0.8;">
+                                <i class="fas fa-sync-alt"></i> Updates every 30 seconds
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- CGPA Calculator Card -->
+                    <div class="card cgpa-calculator">
+                        <div class="card-header">
+                            <h2 class="card-title">🧮 CGPA Calculator</h2>
+                            <div class="calculator-controls">
+                                <button class="btn btn-outline btn-sm" onclick="resetCalculator()" id="reset-btn">
+                                    <i class="fas fa-refresh"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="calculator-content">
+                            <!-- Simple CGPA Display -->
+                            <div class="cgpa-display">
+                                <div class="cgpa-result">
+                                    <div class="cgpa-value" id="cgpa-value">0.00</div>
+                                    <div class="cgpa-label">CGPA</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Simple Grades Input -->
+                            <div class="grades-input">
+                                <div class="input-tip">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Add your subjects, credits, and grades to calculate CGPA. Subject names are optional.</span>
+                                </div>
+                                
+                                <div class="input-headers">
+                                    <span>Subject (Optional)</span>
+                                    <span>Credits</span>
+                                    <span>Grade</span>
+                                    <span>Actions</span>
+                                </div>
+                                
+                                <div class="grades-container" id="grades-container">
+                                    <!-- Sample editable rows -->
+                                    <div class="grade-row">
+                                        <input type="text" class="subject-input" placeholder="Subject Name (Optional)" value="Web Technologies">
+                                        <input type="number" class="credits-input" placeholder="Credits" value="4" min="1" max="6" required>
+                                        <select class="grade-select" required>
+                                            <option value="">Select Grade</option>
+                                            <option value="A+" selected>A+ (10)</option>
+                                            <option value="A">A (9)</option>
+                                            <option value="B+">B+ (8)</option>
+                                            <option value="B">B (7)</option>
+                                            <option value="C+">C+ (6)</option>
+                                            <option value="C">C (5)</option>
+                                            <option value="D">D (4)</option>
+                                            <option value="F">F (0)</option>
+                                        </select>
+                                        <div class="grade-actions">
+                                            <button class="btn-remove" onclick="removeRow(this)" title="Remove row">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grade-row">
+                                        <input type="text" class="subject-input" placeholder="Subject Name (Optional)" value="Computer Networks">
+                                        <input type="number" class="credits-input" placeholder="Credits" value="3" min="1" max="6" required>
+                                        <select class="grade-select" required>
+                                            <option value="">Select Grade</option>
+                                            <option value="A+">A+ (10)</option>
+                                            <option value="A" selected>A (9)</option>
+                                            <option value="B+">B+ (8)</option>
+                                            <option value="B">B (7)</option>
+                                            <option value="C+">C+ (6)</option>
+                                            <option value="C">C (5)</option>
+                                            <option value="D">D (4)</option>
+                                            <option value="F">F (0)</option>
+                                        </select>
+                                        <div class="grade-actions">
+                                            <button class="btn-remove" onclick="removeRow(this)" title="Remove row">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="calculator-actions">
+                                    <button class="btn btn-primary" onclick="addSubjectRow()">
+                                        <i class="fas fa-plus"></i> Add Subject
+                                    </button>
+                                    <button class="btn btn-accent" onclick="calculateSimpleCGPA()">
+                                        <i class="fas fa-calculator"></i> Calculate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Teacher Dashboard -->
+    <section id="teacher-dashboard" class="page">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <div class="sidebar-logo">EduTrack<span>+</span></div>
+                <ul class="sidebar-links">
+                    <li><a href="#" class="active"><i class="fas fa-chart-line"></i> <span>Dashboard</span></a></li>
+                    <li><a href="#"><i class="fas fa-qrcode"></i> <span>QR Generator</span></a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> <span>My Classes</span></a></li>
+                    <li><a href="#"><i class="fas fa-file-alt"></i> <span>Reports</span></a></li>
+                    <li><a href="#"><i class="fas fa-chart-pie"></i> <span>Analytics</span></a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                    <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <div class="dashboard-header">
+                    <div class="welcome">
+                        <h1>Welcome, Teacher!</h1>
+                        <p>Today: Monday, October 16, 2023</p>
+                    </div>
+                    <div class="user-menu">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">2</span>
+                        </div>
+                        <div class="user-profile">
+                            <div class="avatar">S</div>
+                            <div>
+                                <div>Dr. Sanjay Sharma</div>
+                                <div style="font-size: 0.8rem; color: #64748b;">Computer Science Department</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teacher-tools">
+                    <div class="tool-card">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>Generate QR Code</h3>
+                        <p>Create a new QR code for your current class</p>
+                        <button class="btn btn-primary">Generate</button>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Class Attendance</h3>
+                        <p>View and manage attendance for your classes</p>
+                        <button class="btn btn-primary">View Reports</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Today's Classes</h2>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #e2e8f0;">
+                                    <th style="text-align: left; padding: 12px 15px;">Time</th>
+                                    <th style="text-align: left; padding: 12px 15px;">Class</th>
+                                    <th style="text-align: left; padding: 12px 15px;">Attendance</th>
+                                    <th style="text-align: left; padding: 12px 15px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 12px 15px;">9:00 - 10:00</td>
+                                    <td style="padding: 12px 15px;">Data Structures - B.Tech CSE 3rd</td>
+                                    <td style="padding: 12px 15px;">45/48 (94%)</td>
+                                    <td style="padding: 12px 15px;">
+                                        <button class="btn btn-primary btn-sm">View</button>
+                                        <button class="btn btn-accent btn-sm" onclick="exportAttendanceCSV()">Export</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 12px 15px;">11:30 - 12:30</td>
+                                    <td style="padding: 12px 15px;">Computer Networks - B.Tech CSE 3rd</td>
+                                    <td style="padding: 12px 15px;">42/48 (88%)</td>
+                                    <td style="padding: 12px 15px;">
+                                        <button class="btn btn-primary btn-sm">View</button>
+                                        <button class="btn btn-accent btn-sm" onclick="exportAttendanceCSV()">Export</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px 15px;">1:30 - 2:30</td>
+                                    <td style="padding: 12px 15px;">Web Technologies - B.Tech CSE 3rd</td>
+                                    <td style="padding: 12px 15px;">46/48 (96%)</td>
+                                    <td style="padding: 12px 15px;">
+                                        <button class="btn btn-primary btn-sm">View</button>
+                                        <button class="btn btn-accent btn-sm" onclick="exportAttendanceCSV()">Export</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="page">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <div class="sidebar-logo">EduTrack<span>+</span></div>
+                <ul class="sidebar-links">
+                    <li><a href="#" class="active"><i class="fas fa-chart-line"></i> <span>Dashboard</span></a></li>
+                    <li><a href="#"><i class="fas fa-user-graduate"></i> <span>Students</span></a></li>
+                    <li><a href="#"><i class="fas fa-chalkboard-teacher"></i> <span>Teachers</span></a></li>
+                    <li><a href="#"><i class="fas fa-file-alt"></i> <span>Reports</span></a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                    <li><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <div class="dashboard-header">
+                    <div class="welcome">
+                        <h1>Welcome, Admin!</h1>
+                        <p>Today: Monday, October 16, 2023</p>
+                    </div>
+                    <div class="user-menu">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">5</span>
+                        </div>
+                        <div class="user-profile">
+                            <div class="avatar">A</div>
+                            <div>
+                                <div>Admin User</div>
+                                <div style="font-size: 0.8rem; color: #64748b;">System Administrator</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="value">1,248</div>
+                        <div class="label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value">86</div>
+                        <div class="label">Total Teachers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value">94.2%</div>
+                        <div class="label">Avg. Attendance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value">12</div>
+                        <div class="label">Active Classes</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Activities</h2>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-icon"><i class="fas fa-user-plus"></i></div>
+                            <div class="task-content">
+                                <div class="task-title">New Student Registered</div>
+                                <div class="task-desc">Rahul Kumar - B.Tech CSE 1st Year</div>
+                            </div>
+                            <div>2 hours ago</div>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-icon"><i class="fas fa-user-plus"></i></div>
+                            <div class="task-content">
+                                <div class="task-title">New Teacher Added</div>
+                                <div class="task-desc">Dr. Priya Desai - Mathematics Department</div>
+                            </div>
+                            <div>5 hours ago</div>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="task-content">
+                                <div class="task-title">Low Attendance Alert</div>
+                                <div class="task-desc">3 students with <75% attendance in CS301</div>
+                            </div>
+                            <div>1 day ago</div>
+                        </li>
+                    </ul>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2>Welcome to EduTrack+</h2>
+                    <p>Sign in to your account</p>
+                </div>
+                <div class="login-options">
+                    <div class="login-option active" data-role="student">
+                        <i class="fas fa-user-graduate"></i>
+                        <div>Student</div>
+                    </div>
+                    <div class="login-option" data-role="teacher">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div>Teacher</div>
+                    </div>
+                    <div class="login-option" data-role="admin">
+                        <i class="fas fa-user-shield"></i>
+                        <div>Admin</div>
+                    </div>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; position: relative;">
+                        <span class="button-text">Sign In</span>
+                        <span class="button-loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Signing In...
+                        </span>
+                    </button>
+                </form>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#" style="color: var(--primary); text-decoration: none;">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div id="contact" class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>EduTrack+</h4>
+                    <p style="color: #94a3b8; margin-bottom: 20px;">Smart attendance and productivity system for modern education.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: #94a3b8; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: #94a3b8; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: #94a3b8; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: #94a3b8; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Salem, India</li>
+                        <li><i class="fas fa-phone"></i> +91 9500951199</li>
+                        <li><i class="fas fa-envelope"></i> 2k24it116@kiot.ac.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 EduTrack+. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="simple-cgpa.js"></script>
+    <script src="qr-simulator.js"></script>
+    <script src="gamification.js"></script>
+    <script src="free-period-planner.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
